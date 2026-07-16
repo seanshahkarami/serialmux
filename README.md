@@ -1,0 +1,19 @@
+# serialmux
+
+serialmux is a simple line-oriented serial <-> TCP multiplexer allowing multiple clients to read and write lines to a single serial device.
+
+Note that this does not (and cannot) solve the problem of multiple clients coordinating on how a device is used but only safely getting well formed messages to and from the device and clients.
+
+
+## Usage
+
+```sh
+# start sharing a serial device with serialmux.
+# The -crlf ensures that \r\n line endings are sent to the serial device.
+./serialmux -dev /dev/ttyUSB0 -baud 115200 -addr :10000 -crlf
+```
+
+```sh
+# connect to serialmux using netcat in as many terminals as you like
+nc localhost 10000
+```
