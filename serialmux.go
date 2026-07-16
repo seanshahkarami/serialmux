@@ -6,12 +6,9 @@
 //     the device as a single atomic write. A single writer goroutine serializes
 //     all client input, so concurrent writers can never interleave mid-line.
 //
-// No third-party dependencies. The serial port is put into raw mode via stty
-// (Linux/macOS). Build: `go build -o serialmux serialmux.go`
-//
 // Example:
 //
-//	./serialmux -dev /dev/ttyUSB0 -baud 115200 -listen :4000
+//	./serialmux -dev /dev/ttyUSB0 -baud 115200 -addr :4000
 //	nc localhost 4000   # in as many terminals as you like
 package main
 
