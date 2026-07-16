@@ -9,7 +9,7 @@ Note that this does not (and cannot) solve the problem of multiple clients coord
 
 ```sh
 # start sharing a serial device with serialmux.
-# The -crlf ensures that \r\n line endings are sent to the serial device.
+# The -crlf flag ensures that \r\n line endings are sent to the serial device, which some need.
 ./serialmux -dev /dev/ttyUSB0 -baud 115200 -addr :10000 -crlf
 ```
 
