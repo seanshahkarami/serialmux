@@ -19,8 +19,7 @@ Note that this does not (and cannot) solve the problem of multiple clients coord
 nc localhost 10000
 ```
 
-There's an example systemd unit file in the `systemd` folder. To run this as a service, simply
-copy that to `/etc/systemd/system`, edit the flags to match your setup and then run
+There's an example systemd unit file in the `systemd` folder. Assuming you've installed servemux to /usr/local/bin, you can this as a service by copying `serialmux.service` to `/etc/systemd/system`, editing the flags to match your setup and then running:
 
 ```
 systemctl enable --now servemux
