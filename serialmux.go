@@ -23,6 +23,10 @@ import (
 	"sync"
 )
 
+// debug, when set via -debug, logs every line that crosses the mux: serial
+// output and each client line just before it is broadcast.
+var debug bool
+
 type client struct {
 	conn net.Conn
 	out  chan []byte // buffered per-client outbound queue
@@ -90,8 +94,10 @@ func serialReader(port *os.File, h *hub) {
 	sc := bufio.NewScanner(port)
 	sc.Buffer(make([]byte, 0, 64*1024), 1<<20)
 	for sc.Scan() {
-		// ScanLines strips trailing \r and \n; re-add \n toward clients.
-		h.broadcast(withEOL(sc.Bytes(), []byte{'\n'}))
+		if debug {
+			log.Printf("serial> %s", sc.Bytes())
+		}
+		h.broadcast(withEOL(sc.Bytes(), []byte{'\r', '\n'}))
 	}
 	if err := sc.Err(); err != nil {
 		log.Fatalf("serial read: %v", err)
@@ -135,6 +141,9 @@ func handleClient(conn net.Conn, h *hub, toSerial chan<- []byte, eol []byte) {
 	sc := bufio.NewScanner(conn)
 	sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
 	for sc.Scan() {
+		if debug {
+			log.Printf("client %s> %s", conn.RemoteAddr(), sc.Bytes())
+		}
 		toSerial <- withEOL(sc.Bytes(), eol)
 	}
 
@@ -148,11 +157,13 @@ func main() {
 	baud := flag.String("baud", "115200", "baud rate")
 	listen := flag.String("addr", ":4000", "TCP listen address")
 	crlf := flag.Bool("crlf", false, "send \\r\\n to the device instead of \\n")
+	dbg := flag.Bool("debug", false, "log every serial and client line")
 	flag.Parse()
+	debug = *dbg
 
-	eol := []byte{'\n'}
+	serialEOL := []byte{'\n'}
 	if *crlf {
-		eol = []byte{'\r', '\n'}
+		serialEOL = []byte{'\r', '\n'}
 	}
 
 	if err := configurePort(*dev, *baud); err != nil {
@@ -181,6 +192,6 @@ func main() {
 			log.Printf("accept: %v", err)
 			continue
 		}
-		go handleClient(conn, h, toSerial, eol)
+		go handleClient(conn, h, toSerial, serialEOL)
 	}
 }
