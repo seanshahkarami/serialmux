@@ -18,3 +18,10 @@ Note that this does not (and cannot) solve the problem of multiple clients coord
 # connect to serialmux using netcat in as many terminals as you like
 nc localhost 10000
 ```
+
+There's an example systemd unit file in the `systemd` folder. To run this as a service, simply
+copy that to `/etc/systemd/system`, edit the flags to match your setup and then run
+
+```
+systemctl enable --now servemux
+```
