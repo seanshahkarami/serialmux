@@ -6,6 +6,8 @@ Wants=network-online.target
 
 [Service]
 ExecStart=/usr/local/bin/serialmux -dev /dev/ttyUSB0 -baud 115200 -addr :10000 -crlf
+Restart=always
+RestartSec=10s
 
 [Install]
 WantedBy=multi-user.target
