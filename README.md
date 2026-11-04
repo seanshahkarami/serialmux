@@ -22,5 +22,9 @@ nc localhost 10000
 There's an example systemd unit file in the `systemd` folder. Assuming you've installed servemux to /usr/local/bin, you can this as a service by copying `serialmux.service` to `/etc/systemd/system`, editing the flags to match your setup and then running:
 
 ```
+# copy service file
+cp systemd/serialmux.service /etc/systemd/system
+
+# enable and start service
 systemctl enable --now servemux
 ```
