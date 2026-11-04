@@ -26,5 +26,5 @@ There's an example systemd unit file in the `systemd` folder. Assuming you've in
 cp systemd/serialmux.service /etc/systemd/system
 
 # enable and start service
-systemctl enable --now servemux
+systemctl enable --now serialmux
 ```
